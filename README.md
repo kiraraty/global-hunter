@@ -1,41 +1,201 @@
 # Global Hunter
 
-一个面向全球宏观与 ETF 轮动场景的 AI 研究工作台。
+一个面向全球宏观和 ETF 轮动研究的 AI 工作台。
 
-它不是“自动交易圣杯”，而是一个可持续运行的研究流程系统：把用户目标拆成研究计划，自动采集宏观与市场情报，生成多空观点，给出结构化结论，并把过程与结果持久化，方便复盘与事后评估。
+它的核心不是“聊几句市场观点”，而是把一句模糊的研究目标，变成一套可执行、可追踪、可复盘的研究流程：自动拆解任务、动态抓取情报、组织多空辩论、输出结构化结论、沉淀证据卡和历史评估结果。
 
-## 能做什么
+## 这个项目到底在干什么
 
-- 根据自然语言目标生成研究计划，例如“分析未来 2-6 周全球风险偏好、ETF 轮动和关键预警”
-- 聚合市场驱动、宏观数据、快讯、RSS/Firecrawl/Tavily 等外部情报
-- 生成多头与空头两套战略论证，再由 judge 输出统一结论
-- 输出结构化结果：
-  - `overall_action`: `buy / hold / sell`
-  - `risk_level`: `low / medium / high`
-  - `regime`: 当前宏观状态
-  - `tradable / caution / avoid`: 标的分桶
-  - `watch_items / risk_triggers`: 后续监控与预警条件
-  - `thesis_spec`: 可复盘的结构化命题
-- 保存历史 run、步骤状态、证据卡和评估结果
-- 提供 Web 仪表盘，支持运行、流式进度、历史查看和回放
+你给它一个目标，比如：
 
-## 适用场景
+- “分析未来 2-6 周全球风险偏好、ETF 轮动和关键预警”
+- “判断未来几周是否进入 risk-off，并给出 A/H/美股 ETF 应对方案”
 
-- 全球宏观 / ETF 轮动研究
-- 风险偏好切换监控
-- 周度宏观 briefing
-- 事件驱动下的多市场联动分析
-- 把主观研究过程收敛为可追踪、可回放的工作流
+它会自动完成这样一条链路：
+
+```text
+用户目标
+  -> Planner 生成研究计划
+  -> Intel 阶段抓取宏观 / 行情 / 快讯 / 搜索结果
+  -> Archive 阶段沉淀证据卡与情报归档
+  -> Debate 阶段生成 Bull / Bear 两套论证
+  -> Judge 输出统一裁决
+  -> Save 持久化 run、证据、结论、评估结果
+  -> Review 对历史判断做事后验证
+```
+
+最终给出的不是一段泛泛而谈的长文，而是一份适合继续行动和复盘的结构化研究结果，包括：
+
+- `overall_action`: `buy / hold / sell`
+- `risk_level`: `low / medium / high`
+- `regime`: 当前宏观环境判断
+- `tradable / caution / avoid`: ETF 分桶
+- `watch_items / risk_triggers`: 后续重点观察项与预警条件
+- `thesis_spec`: 可验证、可回看的结构化命题
+
+## 为什么这个项目会显得“有东西”
+
+很多 AI 金融项目，本质上只是“拿一堆新闻让模型总结一下”。  
+这个项目更强的地方在于，它做的是完整研究工作流，而不是一次性的问答。
+
+### 1. 不是单轮问答，而是多阶段研究编排
+
+- 先做 planner，把模糊目标转成研究计划
+- 再做情报采集，而不是直接让模型脑补
+- 然后用多空对立视角做辩论，最后再给 judge 裁决
+- 整个过程有步骤状态、日志和回放能力
+
+### 2. 不只产出观点，还保存“观点背后的证据”
+
+- 每次运行都会沉淀情报归档
+- 证据会被整理成 evidence cards
+- 后续可以从历史 run 回看：当时为什么这么判断、用了什么依据、哪些信号后来被验证或被打脸
+
+### 3. 有反馈闭环，而不是一次生成就结束
+
+- 历史 run 可以做事后评估
+- 评估结果会反过来喂给后续 planner / judge
+- 这让系统更像一个持续进化的研究流程，而不是一次性的 prompt 工具
+
+### 4. 输出是结构化的，可以继续被系统消费
+
+- 不是只给自然语言段落
+- 输出中有 regime、ETF bucket、预警触发器、thesis_spec
+- 这些结果可以继续用于 dashboard、diff、评估、自动化告警，甚至后续接执行层
+
+## 核心展示能力
+
+### 1. 自然语言目标 -> 研究计划
+
+系统会先把用户目标转成一份研究计划，明确：
+
+- 分析模式
+- 时间窗口
+- 重点市场
+- 重点维度
+- Bull / Bear / Judge 的不同关注点
+
+这一步把“随便分析一下”变成“有研究边界的任务定义”。
+
+### 2. 动态情报收集与市场扫描
+
+系统会聚合多类来源：
+
+- 宏观和市场驱动信息
+- ETF universe 与映射关系
+- 搜索结果与网页抓取
+- 快讯 / RSS / 第三方数据源
+- 历史归档中的证据和上下文
+
+重点不是“抓得多”，而是把分散的信息整理成后续 debate / judge 能真正利用的输入。
+
+### 3. 多空辩论 + 裁判裁决
+
+系统不是直接让一个模型给结论，而是显式拆成：
+
+- 多头战略立论
+- 空头战略辩驳
+- 裁判在完整上下文里做统一判断
+
+这种设计更接近真实研究过程，也更容易暴露单边偏见。
+
+### 4. 证据卡归档
+
+每次 run 的关键情报会沉淀为 evidence cards，包含：
+
+- claim
+- direction
+- strength / confidence / importance
+- why it matters
+- impacted assets
+- invalidation hint
+- source linkage
+
+这让研究结果不只是一个结论，而是一个可查询、可复用的知识层。
+
+### 5. 历史复盘与效果评估
+
+项目里有完整的历史表结构和 review 逻辑，可以做：
+
+- run 历史查看
+- 同类 run 对比
+- 指定 horizon 的事后评估
+- 结果分桶验证
+- selection edge / validation score 这类回看指标
+
+这部分让项目从“分析器”变成“研究系统”。
+
+## 页面和交互层能看到什么
+
+前端仪表盘支持：
+
+- 发起新一轮 Global Hunter run
+- 看到流式步骤推进
+- 查看历史 run 和细节
+- 看最终结论、证据卡和评估结果
+- 对不同 run 做 diff / timeline 对比
+
+这点很重要，因为它说明项目不是只会离线跑脚本，而是已经具备“研究工作台”的产品形态。
+
+## 一个典型输出长什么样
+
+```json
+{
+  "overall_action": "hold",
+  "confidence": 0.68,
+  "risk_level": "medium",
+  "regime": "mixed",
+  "summary": "全球风险偏好未明显转向，但防御性资产相对占优。",
+  "tradable": [
+    {"symbol": "XLV", "name": "Health Care Select Sector SPDR", "market": "US"}
+  ],
+  "caution": [
+    {"symbol": "QQQ", "name": "Invesco QQQ", "market": "US"}
+  ],
+  "avoid": [
+    {"symbol": "ARKK", "name": "ARK Innovation ETF", "market": "US"}
+  ],
+  "watch_items": [
+    {"item": "美债长端收益率", "why": "决定成长资产估值压力是否继续抬升"}
+  ],
+  "risk_triggers": [
+    {"signal": "VIX 快速上行", "threshold": "> 22", "meaning": "风险偏好明显恶化"}
+  ]
+}
+```
+
+## 技术设计
+
+### 后端
+
+- FastAPI 提供 API、历史查询、评估和工作流入口
+- SQLAlchemy + SQLite 做运行记录、证据卡、评估结果持久化
+- LangChain / LangGraph 负责多阶段 agent 编排
+- Intelligence Collector / Review Service 在启动后持续运行
+
+### 工作流层
+
+- Planner 负责任务定义
+- Intel 阶段负责采集和整理上下文
+- Debate 阶段并行构造 Bull / Bear 立场
+- Judge 阶段统一输出结构化 JSON
+- Review 阶段对历史 run 做反馈与修正
+
+### 前端
+
+- React 18 + Vite
+- EventSource 流式进度展示
+- 历史结果查询、对比和复盘展示
 
 ## 项目结构
 
 ```text
 global-hunter/
-├── agent/                 # Agent 编排、服务、节点、数据抓取
-├── server/                # FastAPI API、数据库模型、评估与归档逻辑
-├── web/                   # React + Vite 仪表盘
-├── data/                  # 轻量级静态数据与缓存种子
-├── scripts/               # 维护脚本（回填 archive / thesis spec）
+├── agent/                 # Agent 编排、节点、服务、工具
+├── server/                # FastAPI、数据模型、评估、归档
+├── web/                   # React 仪表盘
+├── data/                  # 轻量静态数据与缓存种子
+├── scripts/               # 回填 archive / thesis spec 等脚本
 ├── requirements.txt
 ├── run_server.py
 ├── run_server_stable.py
@@ -55,14 +215,14 @@ global-hunter/
 
 - React 18
 - Vite
-- 原生 EventSource 流式进度
+- EventSource
 
 外部能力：
 
 - OpenAI-compatible LLM API
 - Tavily 搜索
 - Firecrawl 抓取
-- Finnhub / JIN10 等可选市场数据源
+- Finnhub / JIN10 等可选数据源
 
 ## 快速开始
 
@@ -81,7 +241,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-最少需要配置：
+最少需要：
 
 ```ini
 LLM_API_KEY=your_key
@@ -89,12 +249,12 @@ LLM_API_BASE=https://api.openai.com/v1
 LLM_MODEL=gpt-4o-mini
 ```
 
-可选能力：
+可选增强：
 
-- `TAVILY_API_KEY`: 启用 Tavily 搜索
-- `FIRECRAWL_API_KEY`: 启用 Firecrawl 抓取
-- `FINNHUB_API_KEY`: 启用部分行情/基本面增强
-- `JIN10_TOKEN`: 启用部分快讯源
+- `TAVILY_API_KEY`
+- `FIRECRAWL_API_KEY`
+- `FINNHUB_API_KEY`
+- `JIN10_TOKEN`
 
 ### 3. 启动后端
 
@@ -110,10 +270,10 @@ python run_server.py
 python run_server_stable.py
 ```
 
-默认监听：
+默认地址：
 
 - API: `http://127.0.0.1:9002`
-- 文档: `http://127.0.0.1:9002/docs`
+- Docs: `http://127.0.0.1:9002/docs`
 
 ### 4. 启动前端
 
@@ -123,11 +283,9 @@ npm install
 npm run dev
 ```
 
-默认访问：
+默认前端地址：
 
 - `http://127.0.0.1:5173`
-
-前端默认通过同源路径请求 `/api/*`。本地开发时如果你把前端和后端分开跑，建议用 Vite 代理或反向代理把 `/api` 指到 `9002`。
 
 ## 主要接口
 
@@ -148,67 +306,23 @@ Global Hunter：
 - `POST /api/screener`
 - `POST /api/picker`
 
-## 运行方式
+## 适合展示给别人看的几个点
 
-### 方式 1：用前端界面
-
-1. 打开仪表盘
-2. 切到 `Global Hunter`
-3. 输入研究目标，例如：
-   - “分析未来 2-6 周全球风险偏好、ETF 轮动和关键预警”
-   - “判断未来 2-6 周是否进入 risk-off，并给出 A/H/美股 ETF 应对方案”
-4. 观察 `planner -> intel -> debate -> judge -> save` 的步骤流
-5. 查看最终结论、历史记录、证据卡和评估结果
-
-### 方式 2：直接调用 API
-
-```bash
-curl -X POST "http://127.0.0.1:9002/api/global-hunter/run?objective=分析未来2-6周全球风险偏好、ETF轮动和关键预警"
-```
-
-返回示例：
-
-```json
-{
-  "run_id": 1,
-  "status": "running",
-  "objective": "分析未来2-6周全球风险偏好、ETF轮动和关键预警"
-}
-```
-
-## 环境变量说明
-
-核心变量：
-
-- `LLM_API_KEY`: 必填，OpenAI-compatible LLM key
-- `LLM_API_BASE`: 可选，兼容 OpenAI 的网关地址
-- `LLM_MODEL`: 可选，默认模型名
-- `STOCK_DB_PATH`: SQLite 数据库路径
-
-可选搜索与抓取：
-
-- `TAVILY_API_KEY`
-- `TAVILY_API_KEYS`
-- `FIRECRAWL_API_KEY`
-- `FIRECRAWL_API_BASE_URL`
-- `FINNHUB_API_KEY`
-- `JIN10_TOKEN`
-
-运行参数：
-
-- `HTTP_PROXY`
-- `HTTPS_PROXY`
-- `AGENT_TIMEOUT`
+- 这不是一个“问答机器人”，而是一套 AI 研究流水线
+- 它把金融研究的过程拆成了 planner / intel / debate / judge / review
+- 它有前端、有持久化、有历史评估，不是一次性 demo
+- 它的输出是结构化的，具备继续接自动化系统的潜力
+- 它把“观点”升级成了“证据 + 结论 + 复盘”的系统
 
 ## 当前边界
 
 这个项目更适合定位为：
 
 - 结构化研究助理
-- 风险审查器
-- 多空论点整理与校验器
+- 宏观与 ETF 轮动的 AI 工作台
+- 风险审查与研究复盘系统
 
-它并不承诺：
+它不承诺：
 
 - 自动稳定盈利
 - 替代人工投资决策
@@ -220,11 +334,9 @@ curl -X POST "http://127.0.0.1:9002/api/global-hunter/run?objective=分析未来
 
 - 本地 `.env`
 - 数据库、日志、缓存和构建产物
-- 本机路径相关部署文件
 - 示例中的真实 API key
-- 与主应用无关的本地研究脚本
-
-如果你要在自己的环境运行，请自行补齐 `.env` 中的外部服务凭证。
+- 本机路径相关配置
+- 与主应用无关的私有研究脚本
 
 ## License
 
