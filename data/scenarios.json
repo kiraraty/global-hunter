@@ -1,0 +1,78 @@
+{
+  "2024_STIMULUS_BAZOOKA": {
+    "id": "2024_STIMULUS_BAZOOKA",
+    "name": "2024年9月下旬 政策底“组合拳”大爆发",
+    "description": "极度绝望中，央行突然发布重磅政策，政治局会议定调止跌回稳，空头挤压爆发。",
+    "market_drivers": {
+      "SPY": {"price": 570.2, "change": 0.5},
+      "QQQ": {"price": 485.2, "change": 0.8},
+      "GLD": {"price": 2600.5, "change": -0.5},
+      "USO": {"price": 70.2, "change": -1.2},
+      "DX-Y.NYB": {"price": 100.5, "change": -0.8},
+      "^TNX": {"price": 3.75, "change": -2.5},
+      "USDCNH=X": {"price": 7.01, "change": -1.5}
+    },
+    "macro_intel": {
+      "fed": "美联储开启降息周期。",
+      "china": "央行降准0.5个百分点，创设股票回购增持专项再贷款，政治局会议定调。",
+      "special_regime": "史诗级空头挤压（Short Squeeze）。"
+    }
+  },
+  "2025_TARIFF_SHOCK": {
+    "id": "2025_TARIFF_SHOCK",
+    "name": "2025年4月 关税2.0极限施压",
+    "description": "特朗普正式实施高额关税，市场担心出口彻底受阻，外资阶段性流出。",
+    "market_drivers": {
+      "SPY": {"price": 610.5, "change": 0.2},
+      "QQQ": {"price": 520.2, "change": -0.5},
+      "GLD": {"price": 2800.2, "change": 1.5},
+      "USO": {"price": 85.5, "change": 2.2},
+      "DX-Y.NYB": {"price": 106.5, "change": 1.2},
+      "^TNX": {"price": 4.45, "change": 3.5},
+      "USDCNH=X": {"price": 7.35, "change": 1.2}
+    },
+    "macro_intel": {
+      "fed": "通胀反复，美联储表态转鹰。",
+      "special_regime": "供应链面临迁移压力，科技脱钩加速。",
+      "china": "国内加大自主可控投入，启动大规模设备更新。"
+    }
+  },
+  "2025_INTERNAL_DRIVE_BULL": {
+    "id": "2025_INTERNAL_DRIVE_BULL",
+    "name": "2025年5月-10月 内生逻辑长牛起点",
+    "description": "关税冲击落地后，国内财政发力+制度重构，资金从地产流向股市，A股走出独立行情。",
+    "market_drivers": {
+      "SPY": {"price": 630.5, "change": 0.1},
+      "QQQ": {"price": 540.2, "change": 0.2},
+      "GLD": {"price": 2750.2, "change": -0.5},
+      "USO": {"price": 80.5, "change": -1.0},
+      "DX-Y.NYB": {"price": 104.2, "change": 0.1},
+      "^TNX": {"price": 4.25, "change": 0.2},
+      "USDCNH=X": {"price": 7.22, "change": -0.5}
+    },
+    "macro_intel": {
+      "fed": "全球流动性平稳，市场进入观望期。",
+      "china": "特别国债正式下达，国内半导体全链条突破，全社会资金加速向红利和硬科技板块配置。",
+      "special_regime": "资本市场‘止跌回稳’转向‘提质增效’，分红制度强制执行。"
+    }
+  },
+  "2026_LONG_BULL_MATURITY": {
+    "id": "2026_LONG_BULL_MATURITY",
+    "name": "2026年3月 长牛验证期",
+    "description": "国产半导体和AI进入业绩兑现期，内需显著改善，上证指数站稳关键点位。",
+    "market_drivers": {
+      "SPY": {"price": 650.5, "change": -0.3},
+      "QQQ": {"price": 580.2, "change": -0.2},
+      "GLD": {"price": 2450.2, "change": -0.8},
+      "USO": {"price": 90.5, "change": 0.5},
+      "DX-Y.NYB": {"price": 103.2, "change": -0.2},
+      "^TNX": {"price": 4.15, "change": -0.5},
+      "USDCNH=X": {"price": 7.12, "change": -0.3}
+    },
+    "macro_intel": {
+      "fed": "全球利率进入平台期。",
+      "china": "二月经济数据超预期，A股成交量稳定，逻辑验证通过。",
+      "geopolitical": "贸易重心转移。"
+    }
+  }
+}

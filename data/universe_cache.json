@@ -1,0 +1,108 @@
+{
+ "Technology": [
+  {
+   "symbol": "EPAM",
+   "description": "Epam Systems Inc",
+   "sector": "Technology",
+   "ggroup": "",
+   "gind": "Technology"
+  },
+  {
+   "symbol": "PSTG",
+   "description": "Pure Storage Inc",
+   "sector": "Technology",
+   "ggroup": "",
+   "gind": "Technology"
+  },
+  {
+   "symbol": "VTEX",
+   "description": "VTEX",
+   "sector": "Technology",
+   "ggroup": "",
+   "gind": "Technology"
+  }
+ ],
+ "Energy": [
+  {
+   "symbol": "CMBT",
+   "description": "CMB.TECH NV",
+   "sector": "Energy",
+   "ggroup": "",
+   "gind": "Energy"
+  },
+  {
+   "symbol": "COP",
+   "description": "ConocoPhillips",
+   "sector": "Energy",
+   "ggroup": "",
+   "gind": "Energy"
+  },
+  {
+   "symbol": "NE",
+   "description": "Noble Corporation PLC",
+   "sector": "Energy",
+   "ggroup": "",
+   "gind": "Energy"
+  },
+  {
+   "symbol": "WBI",
+   "description": "WaterBridge Infrastructure LLC",
+   "sector": "Energy",
+   "ggroup": "",
+   "gind": "Energy"
+  },
+  {
+   "symbol": "XOM",
+   "description": "Exxon Mobil Corp",
+   "sector": "Energy",
+   "ggroup": "",
+   "gind": "Energy"
+  }
+ ],
+ "Financial Services": [
+  {
+   "symbol": "ALLY",
+   "description": "Ally Financial Inc",
+   "sector": "Financial Services",
+   "ggroup": "",
+   "gind": "Financial Services"
+  },
+  {
+   "symbol": "ASST",
+   "description": "Strive Inc",
+   "sector": "Financial Services",
+   "ggroup": "",
+   "gind": "Financial Services"
+  },
+  {
+   "symbol": "GRAN",
+   "description": "Grande Group Ltd",
+   "sector": "Financial Services",
+   "ggroup": "",
+   "gind": "Financial Services"
+  },
+  {
+   "symbol": "JHG",
+   "description": "Janus Henderson Group PLC",
+   "sector": "Financial Services",
+   "ggroup": "",
+   "gind": "Financial Services"
+  },
+  {
+   "symbol": "SHFS",
+   "description": "SHF Holdings Inc",
+   "sector": "Financial Services",
+   "ggroup": "",
+   "gind": "Financial Services"
+  }
+ ],
+ "Real Estate": [
+  {
+   "symbol": "AXR",
+   "description": "AMREP Corp",
+   "sector": "Real Estate",
+   "ggroup": "",
+   "gind": "Real Estate"
+  }
+ ]
+}
